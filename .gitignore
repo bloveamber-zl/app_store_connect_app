@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Build output
+build/bin/
+frontend/dist/
+
+# Local/generated files
+.DS_Store
+*.log
+
+# Upload artifacts and secrets
+*.ipa
+*.p8
+env
+.env
+settings.json
+.asc/
+.asc-uploader/
+logs/

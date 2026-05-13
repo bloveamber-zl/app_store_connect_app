@@ -1,0 +1,62 @@
+{
+  "project": "asc-ipa-uploader",
+  "last_updated": "2026-05-09",
+  "rules": {
+    "single_active_feature": true,
+    "passing_requires_evidence": true,
+    "do_not_skip_verification": true
+  },
+  "status_legend": {
+    "not_started": "功能还没开始做。",
+    "in_progress": "这个功能是当前唯一正在进行的任务。",
+    "blocked": "因为已记录的阻塞问题，当前无法继续推进。",
+    "passing": "要求的验证已经通过，并且证据已经记录。"
+  },
+  "features": [
+    {
+      "id": "workflow-bootstrap",
+      "priority": 0,
+      "area": "workflow",
+      "title": "建立 agent 持久化工作流",
+      "desc": [
+        "场景：新会话需要只依赖仓库文件恢复上下文、选择任务、运行验证并收尾。",
+        "期望结果：项目具备 AGENTS.md、init.sh、进度日志、功能清单和交接模板。",
+        "限制范围：只建立工作流文件，不改应用业务代码。"
+      ],
+      "user_visible_behavior": "Agent 可以按 AGENTS.md 和 docs 下的状态文件开工、验证、记录证据并交接。",
+      "status": "passing",
+      "verification": [
+        "运行 ./init.sh",
+        "确认 AGENTS.md、init.sh、docs/coding-progress.md、docs/feature_list.json、docs/session-handoff.md、docs/index.md 已生成"
+      ],
+      "evidence": [
+        "2026-05-09: 工作流文件已由 agent-workflow-kit 生成。",
+        "2026-05-09: 在 /Users/Lin/project/app_store_connect/asc-ipa-uploader 运行 ./init.sh，退出码 0；输出确认当前目录、项目名，并执行模板基础验证。"
+      ],
+      "notes": "技术栈已确定为 Wails + Go + React/TypeScript；当前仍是模板验证，Wails 项目 scaffold 完成后需要配置 init.sh 的 PRIMARY_VERIFY_COMMAND 和 START_COMMAND。"
+    },
+    {
+      "id": "mvp-visual-ipa-uploader",
+      "priority": 1,
+      "area": "desktop-client",
+      "title": "实现可视化 IPA 上传客户端 MVP",
+      "desc": [
+        "场景：团队成员需要在 macOS 桌面客户端中选择工作区、管理项目配置、查看项目下多个 IPA，并手动选择一个 IPA 上传到 App Store Connect。",
+        "期望结果：客户端以 Codex App 风格提供项目列表、配置编辑、认证测试、IPA 扫描/解析、Bundle ID 强校验、二次确认上传、实时脱敏日志、上传取消、脱敏历史和上传记录查看。",
+        "限制范围：第一版只调用外部 asc_macos_arm64 二进制，不直接依赖 App-Store-Connect-CLI/internal/*；不等待 Apple build processing，不提交审核，不做代理 UI、删除项目、拖拽 IPA、自动清理历史或菜单栏常驻。"
+      ],
+      "user_visible_behavior": "用户打开客户端后先设置工作区根目录；客户端扫描项目目录，允许新增/编辑项目 env，测试认证后显示 App 名称与 Bundle ID，递归展示所有 IPA 并显示 Bundle ID/版本号/Build，用户手动选择 IPA、二次确认并上传，上传过程可取消且日志/历史均脱敏。",
+      "status": "in_progress",
+      "verification": [
+        "运行 agent workflow 校验：/Users/Lin/project/agent-workflow-kit/scripts/validate_target.sh /Users/Lin/project/app_store_connect/asc-ipa-uploader",
+        "当前阶段运行 ./init.sh，确认工作流可启动；scaffold 后需更新为真实 Wails/Go/React 验证命令",
+        "实现阶段需验证：首次工作区设置、项目扫描、env 解析/保存、权限状态、IPA 递归扫描与 Info.plist 解析、认证测试、Bundle ID 不一致阻止上传、二次确认、外部 asc 上传调用、取消上传、脱敏日志和历史写入"
+      ],
+      "evidence": [
+        "2026-05-09: 已创建设计文档 docs/asc-ipa-uploader-design.md，覆盖产品范围、架构、数据存储、安全策略、上传流程、验收标准和后续增强。",
+        "2026-05-09: 已创建实施计划 docs/superpowers/plans/2026-05-09-asc-ipa-uploader-mvp.md，拆分工具链/scaffold、settings、redaction、env、IPA、project/history/permissions、asc runner、service、frontend、fake asc 验收和手动 smoke。"
+      ],
+      "notes": "实施前 blocker：当前 shell 中 go 和 wails 不在 PATH。需要先安装或配置 Go/Wails 工具链，再开始 scaffold。"
+    }
+  ]
+}
